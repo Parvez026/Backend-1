@@ -23,7 +23,7 @@ const AsideBar = ({ chats, currentChatId, onOpenSettings,  onClose, }) => {
           <h1 className="text-xl font-bold tracking-wide text-white">
             ZentraAI
           </h1>
-          <p className="text-xs text-white/40">Your AI workspace</p>
+          
         </div>
       </div>
 

@@ -100,28 +100,33 @@ ${pdfContext}`
 }
 
 export async function generateChatTitle(message) {
-  const response = await mistralModel.invoke([
-    new SystemMessage(
-      `you  a helpful assistant that generates a title for a chat based on the conversation. Please provide a concise and relevant title for the following conversation:`,
-    ),
+  try {
+    const response = await mistralModel.invoke([
+      new SystemMessage(
+        "You are a helpful assistant that creates concise chat titles."
+      ),
+      new HumanMessage(`
+        Generate a short title for this message:
+        "${message}"
 
-    new HumanMessage(
-      `Generate a short and relevant title for this conversation.
+        Rules:
+        - Maximum 5 words
+        - No quotes
+        - No punctuation
+        - Return only the title
+      `),
+    ]);
 
-   User message: "${message}"
+    const title = response.content
+      ?.toString()
+      .trim()
+      .replace(/^["']|["']$/g, "");
 
-Rules:
-- Only ONE line
-- Maximum 5 words
-- 2 to 5 words preferred
-- Clearly describe the user's topic
-- No quotes
-- No punctuation
-- Don't use generic titles like "New Chat" or "Conversation"
-- Return only the title
-`,
-    ),
-  ]);
+    return title || message.slice(0, 40);
+  } catch (error) {
+    console.error("CHAT TITLE ERROR:", error);
 
-  return response.text;
+    // Fallback: use the user's message as title
+    return message.slice(0, 40);
+  }
 }
