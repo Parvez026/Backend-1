@@ -144,7 +144,7 @@ export async function verifyEmail(req, res) {
     }
 
     user.verified = true;
-    user.save();
+    await user.save();
 
     const html = `
           <h1> Email verified successfully!</h1>

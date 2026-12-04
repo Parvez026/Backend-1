@@ -18,7 +18,7 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      require: true,
+      required: true,
       minlength: 6,
     },
     verified: {
@@ -34,10 +34,10 @@ userSchema.pre("save", async function () {
   this.password = await bcrypt.hash(this.password, 10);
 });
 
-userSchema.methods.comparePassword=function (condidatePassword){
-    return bcrypt.compare(condidatePassword,this.password)
-}
+userSchema.methods.comparePassword = function (condidatePassword) {
+  return bcrypt.compare(condidatePassword, this.password);
+};
 
-const userModel=mongoose.model("User",userSchema)
+const userModel = mongoose.model("User", userSchema);
 
-export default userModel
+export default userModel;
