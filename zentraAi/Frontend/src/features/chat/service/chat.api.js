@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: "/",
   withCredentials: true,
 });
 
@@ -13,7 +13,7 @@ export const sendMessage = async ({
   signal,
   documentId,
 }) => {
-  const response = await fetch("http://localhost:3000/api/chats/message", {
+  const response = await fetch("/api/chats/message", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

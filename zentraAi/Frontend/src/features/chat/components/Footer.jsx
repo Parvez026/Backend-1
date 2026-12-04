@@ -1,4 +1,3 @@
-
 import React, { useRef, useState } from "react";
 import { useChat } from "../hooks/useChat";
 import { useSelector } from "react-redux";
@@ -30,12 +29,9 @@ const Footer = ({ currentChatId }) => {
 
     try {
       setIsUploading(true);
-
-      const response = await axios.post(
-        "http://localhost:3000/api/documents/upload",
-        formData,
-        { withCredentials: true },
-      );
+      const response = await axios.post("/api/documents/upload", formData, {
+        withCredentials: true,
+      });
 
       setUploadedPdf(file.name);
       setDocumentId(response.data.documentId);
@@ -91,7 +87,10 @@ const Footer = ({ currentChatId }) => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex min-w-0 items-center gap-2">
+        <form
+          onSubmit={handleSubmit}
+          className="flex min-w-0 items-center gap-2"
+        >
           <input
             ref={fileInputRef}
             type="file"
