@@ -62,7 +62,7 @@ const Register = () => {
               placeholder="Enter password"
             />
           </div>
-          <button className="w-full px-2 py-2 text-center bg-cyan-600 rounded-md">
+          <button className="w-full px-2 py-2 text-center bg-cyan-600 rounded-md ">
             Register
           </button>
           <p className="text-center">
