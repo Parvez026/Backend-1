@@ -30,7 +30,6 @@ export async function register(req, res) {
     process.env.JWT_SECRET,
   );
 
-  console.log(emailVerificationToken);
   
 
   await sendEmail({
